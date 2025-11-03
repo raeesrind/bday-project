@@ -3,21 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <tit    const moments = [
-      {id:1,title:'Beautiful Moment 💖',img:'images/jpg1.jpg',msg:'Every moment with you becomes a beautiful memory to cherish.'},
-      {id:2,title:'Sweet Smile 🌟',img:'images/jpg2.jpg',msg:'Your smile lights up my world in ways words cannot express.'},
-      {id:3,title:'Pure Joy ✨',img:'images/jpg3.jpg',msg:'The joy in your eyes makes every moment magical.'},
-      {id:4,title:'Precious Memory 💝',img:'images/jpg4.jpg',msg:'Some moments are so precious, they stay with us forever.'},
-      {id:5,title:'Heartfelt Moment 🌸',img:'images/jpg5.jpg',msg:'Every second spent with you fills my heart with happiness.'},
-      {id:6,title:'Special Day 💫',img:'images/jpg6.jpg',msg:'Making memories with you is the best part of my day.'},
-      {id:7,title:'Perfect Moment 🎀',img:'images/jpg7.jpg',msg:'Here's to many more perfect moments together.'},
-      {id:8,title:'Cherished Video 🎥',type:'video',src:'images/vid1.mp4',msg:'Capturing our precious moments in motion.'},
-      {id:9,title:'Special Memory 📽️',type:'video',src:'images/vid2.mp4',msg:'Every laugh, every smile, forever treasured.'},
-      {id:10,title:'Wonderful Times 🎬',type:'video',src:'images/vid3.mp4',msg:'Some moments are best captured in motion.'}
-    ];s with You — Happy Birthday</title>
+  <title>Moments with You — Happy Birthday</title>
+
+  <!-- duplicate moments array removed from head; single moments array is defined in the body script below -->
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
 
   <!--
     ★ How to use
@@ -44,7 +35,6 @@
       font-family:Poppins,system-ui,Segoe UI,Roboto,Arial; color:#222; -webkit-font-smoothing:antialiased;
       display:flex;align-items:center;justify-content:center;padding:24px;
     }
-
     /* Container */
     .wrap{width:100%;max-width:920px;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.9));border-radius:20px;padding:20px;box-shadow: 0 10px 40px rgba(0,0,0,0.06);position:relative;overflow:hidden}
 
@@ -65,18 +55,47 @@
     /* Gallery */
     .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;padding:20px}
     .card{background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.5));border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow);cursor:pointer;transition:transform .22s ease,box-shadow .22s}
-    .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(255,140,170,0.12)}
-    .thumb{width:100%;height:130px;mask-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 88C50 88 87 63 87 38C87 13 69 8 50 28C31 8 13 13 13 38C13 63 50 88 50 88Z' fill='black'/%3E%3C/svg%3E");-webkit-mask-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 88C50 88 87 63 87 38C87 13 69 8 50 28C31 8 13 13 13 38C13 63 50 88 50 88Z' fill='black'/%3E%3C/svg%3E");mask-size: contain;-webkit-mask-size: contain;mask-repeat: no-repeat;-webkit-mask-repeat: no-repeat;mask-position: center;-webkit-mask-position: center;object-fit:cover;background:#fdf2f6;transform-origin:center;transition:transform .3s ease}
+    .thumb{
+      width:100%;
+      height:130px;
+      border-radius: 12px;
+      object-fit:cover;
+      background:#fdf2f6;
+      transform-origin:center;
+      transition:transform .3s ease;
+    }
     .video-thumb{display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg, var(--pink1), var(--accent))}
     video.photo{width:100%;height:auto;max-height:360px;object-fit:contain;background:#000}
     .card .label{font-weight:600;color:#6e2740;font-size:14px}
     .progress{font-size:12px;color:#9b4a63}
+    .progress{font-size:12px;color:#9b4a63}
 
     /* Pop-up overlay */
-    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60;opacity:0;pointer-events:none;transition:opacity .18s}
-    .overlay.open{opacity:1;pointer-events:auto}
+    .overlay{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:rgba(0,0,0,0.8);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:9999
+    }
+    .overlay.open{
+      display:flex
+    }
     .modal{width:100%;max-width:640px;background:linear-gradient(180deg,#fff,#fff8fb);border-radius:18px;padding:18px;box-shadow:0 40px 80px rgba(120,20,60,0.12);position:relative}
-    .modal .photo{width:100%;height:360px;border-radius:12px;object-fit:cover;background:#fff}
+    .modal .photo{
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #fff
+    }
     .modal .msg{margin-top:12px;font-size:15px;color:#4b2031}
     .modal .controls{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
     .btn{padding:10px 14px;border-radius:12px;border:none;font-weight:600;cursor:pointer}
@@ -95,7 +114,11 @@
       .title{font-size:28px}
       .gallery{gap:12px;padding:12px}
       .modal{padding:14px;margin:12px}
-      .modal .photo{height:220px}
+      .modal .photo{
+        max-height: 60vh;
+        width: 100%;
+        object-fit: contain
+      }
       .modal .controls{flex-direction:column-reverse}
       .modal .controls > div{width:100%;display:flex;gap:8px}
       .modal .controls > div > button{flex:1}
@@ -115,7 +138,7 @@
     <!-- Welcome -->
     <div class="welcome" id="welcomeScreen">
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="images/gift-emoji.png" alt="gift" style="width:48px;height:48px;filter:drop-shadow(0 6px 12px rgba(255,120,160,0.12))">
+        <div style="font-size:42px;filter:drop-shadow(0 6px 12px rgba(255,120,160,0.12))">🎁</div>
         <div>
           <div class="title">Happy Birthday, Noshi</div>
           <div class="subtitle">A little box of moments made just for you ✨</div>
@@ -144,7 +167,7 @@
     <!-- Overlay / Modal -->
     <div class="overlay" id="overlay">
       <div class="modal" id="modal">
-        <img src="images/pic1.jpg" alt="photo" class="photo" id="modalPhoto">
+        <img src="images/1699804410982.jpg" alt="photo" class="photo" id="modalPhoto">
         <div class="msg" id="modalMsg">A small message…</div>
         <div class="controls">
           <button class="btn ghost" id="backBtn">Back to gallery</button>
@@ -167,24 +190,62 @@
 
   </div>
 
-  <!-- Optional background music (place /music/bgm.mp3) -->
-  <audio id="bgm" loop preload="auto">
-    <source src="music/bgm.mp3" type="audio/mpeg">
-  </audio>
+    <!-- Background music with controls -->
+    <div id="music-control" style="position:fixed;bottom:20px;right:20px;background:rgba(255,255,255,0.9);padding:10px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:1000;display:none;align-items:center;gap:8px">
+      <button id="toggleMusic" style="background:none;border:none;cursor:pointer;font-size:20px;padding:4px">🔇</button>
+      <div style="font-size:12px;color:#333">Music</div>
+    </div>
+    <audio id="bgm" loop preload="auto">
+      <source src="music/bgm.mp3" type="audio/mpeg">
+    </audio>
 
-  <script>
-    /* ------------------ Configuration ------------------ */
-    const playMusic = true; // background music is enabled
+    <script>
+      /* ------------------ Configuration ------------------ */
+      const playMusic = true; // background music is enabled
 
     const moments = [
-      {id:1,title:'Beautiful Moment �',img:'images/1699804410982.jpg',msg:'Every moment with you becomes a beautiful memory to cherish.'},
-      {id:2,title:'Sweet Smile �',img:'images/1699804410996.jpg',msg:'Your smile lights up my world in ways words cannot express.'},
+      {id:1,title:'Beautiful Moment 💖',img:'images/1699804410982.jpg',msg:'Every moment with you becomes a beautiful memory to cherish.'},
+      {id:2,title:'Sweet Smile 🌟',img:'images/1699804410996.jpg',msg:'Your smile lights up my world in ways words cannot express.'},
       {id:3,title:'Pure Joy ✨',img:'images/1703183229281.jpg',msg:'The joy in your eyes makes every moment magical.'},
-      {id:4,title:'Precious Memory �',img:'images/1708004811206.jpg',msg:'Some moments are so precious, they stay with us forever.'},
+      {id:4,title:'Precious Memory 💝',img:'images/1708004811206.jpg',msg:'Some moments are so precious, they stay with us forever.'},
       {id:5,title:'Heartfelt Moment 🌸',img:'images/1727592705982.jpg',msg:'Every second spent with you fills my heart with happiness.'},
-      {id:6,title:'Special Day �',img:'images/1728676675273.jpg',msg:'Making memories with you is the best part of my day.'},
-      {id:7,title:'Perfect Moment �',img:'images/1731516052026.png',msg:'Here's to many more perfect moments together.'}
+      {id:6,title:'Special Day 💫',img:'images/1728676675273.jpg',msg:'Making memories with you is the best part of my day.'},
+      {id:7,title:'Perfect Moment 🎀',img:'images/1731516052026.png',msg:'Here\'s to many more perfect moments together.'},
+      {id:8,title:'Cherished Video 🎥',type:'video',src:'images/4868ab6870e3439aaf62e2ea8941ffbe.mp4',msg:'Capturing our precious moments in motion.'},
+      {id:9,title:'Special Memory 📽️',type:'video',src:'images/82fd758991ee49339304870697618503.mp4',msg:'Every laugh, every smile, forever treasured.'},
+      {id:10,title:'Wonderful Times 🎬',type:'video',src:'images/VID-20240624-WA0003.mp4',msg:'Some moments are best captured in motion.'}
     ];
+
+      // Music control variables
+      let isMusicPlaying = false;
+      const musicControl = document.getElementById('music-control');
+      const toggleMusic = document.getElementById('toggleMusic');
+
+      // Music control functions
+      function tryPlayMusic() {
+        if(!isMusicPlaying && playMusic) {
+          bgm.play().then(() => {
+            isMusicPlaying = true;
+            toggleMusic.textContent = '🔊';
+            musicControl.style.display = 'flex';
+          }).catch(e => {
+            console.log('Auto-play prevented:', e);
+            musicControl.style.display = 'flex';
+          });
+        }
+      }
+
+      function toggleBackgroundMusic() {
+        if(bgm.paused) {
+          bgm.play();
+          toggleMusic.textContent = '🔊';
+          isMusicPlaying = true;
+        } else {
+          bgm.pause();
+          toggleMusic.textContent = '🔇';
+          isMusicPlaying = false;
+        }
+      }
 
     /* ------------------ App logic ------------------ */
     const openGift = document.getElementById('openGift');
@@ -208,6 +269,13 @@
 
     function init(){
       totalCountEl.textContent = moments.length;
+      // Set up music controls
+      if(playMusic) {
+        musicControl.style.display = 'flex';
+        toggleMusic.addEventListener('click', toggleBackgroundMusic);
+        // Try to play music when user interacts
+        document.addEventListener('click', tryPlayMusic, { once: true });
+      }
       // populate gallery
       moments.forEach((m, idx)=>{
         const div = document.createElement('div'); div.className='card'; div.dataset.idx=idx;
@@ -238,6 +306,8 @@
     openGift.addEventListener('click', ()=>{
       welcomeScreen.style.display='none';
       galleryArea.style.display='block';
+      // Try to start music when gift is opened
+      tryPlayMusic();
       // small confetti + gentle scale
       popupConfetti();
     });
@@ -245,24 +315,43 @@
     function openMoment(idx){
       currentIndex = idx;
       const m = moments[idx];
-      if(m.type === 'video') {
-        const video = document.createElement('video');
-        video.src = m.src;
-        video.className = 'photo';
-        video.controls = true;
-        modalPhoto.replaceWith(video);
-        modalPhoto = video;
-      } else {
-        const img = document.createElement('img');
-        img.src = m.img;
-        img.className = 'photo';
-        modalPhoto.replaceWith(img);
-        modalPhoto = img;
-      }
+      
+      // Update media
+      const mediaElement = m.type === 'video' 
+        ? createVideoElement(m.src, m.title)
+        : createImageElement(m.img, m.title);
+      
+      // Replace existing media
+      const container = document.getElementById('modal');
+      const oldMedia = container.querySelector('.photo');
+      oldMedia.replaceWith(mediaElement);
+      
+      // Update message and show modal
       modalMsg.textContent = m.msg;
+      document.body.style.overflow = 'hidden';
       overlay.classList.add('open');
+      
+      // Mark as viewed
       markUnlocked(idx);
       updateGalleryProgress();
+    }
+    
+    function createVideoElement(src, title) {
+      const video = document.createElement('video');
+      video.src = src;
+      video.className = 'photo';
+      video.controls = true;
+      video.playsInline = true;
+      video.title = title;
+      return video;
+    }
+    
+    function createImageElement(src, title) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = 'photo';
+      img.alt = title;
+      return img;
     }
 
     function markUnlocked(idx){
@@ -283,9 +372,68 @@
       });
     }
 
-    backBtn.addEventListener('click', ()=>{ overlay.classList.remove('open'); });
-    prevBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex-1+moments.length)%moments.length; openMoment(currentIndex); });
-    nextBtn.addEventListener('click', ()=>{ currentIndex = (currentIndex+1)%moments.length; openMoment(currentIndex); });
+    backBtn.addEventListener('click', closeModal);
+    prevBtn.addEventListener('click', showPrevMoment);
+    nextBtn.addEventListener('click', showNextMoment);
+
+    function closeModal() {
+      // Remove open class to hide overlay
+      overlay.classList.remove('open');
+      
+      // Restore scrolling
+      document.body.style.overflow = '';
+      
+      // Stop video if playing
+      const video = overlay.querySelector('video');
+      if(video) {
+        video.pause();
+      }
+    }
+
+    function showPrevMoment() {
+      currentIndex = (currentIndex-1+moments.length)%moments.length;
+      openMoment(currentIndex);
+    }
+
+    function showNextMoment() {
+      currentIndex = (currentIndex+1)%moments.length;
+      openMoment(currentIndex);
+    }
+
+    // Add keyboard and touch navigation
+    document.addEventListener('keydown', (e) => {
+      if(overlay.classList.contains('open')) {
+        if(e.key === 'Escape') closeModal();
+        if(e.key === 'ArrowLeft') showPrevMoment();
+        if(e.key === 'ArrowRight') showNextMoment();
+      }
+    });
+
+    // Touch events for swipe navigation
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    overlay.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    overlay.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const swipeLength = touchEndX - touchStartX;
+      
+      if(Math.abs(swipeLength) > swipeThreshold) {
+        if(swipeLength > 0) {
+          showPrevMoment();
+        } else {
+          showNextMoment();
+        }
+      }
+    }
 
     function showFinal(){
       galleryArea.style.display='none';
